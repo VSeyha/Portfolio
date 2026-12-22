@@ -159,6 +159,15 @@ defineProps({
   box-shadow: 0 0 0 5px var(--accent-soft);
 }
 
+.timeline-node--current::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-primary);
+  animation: beacon-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
 .timeline-node-dot {
   width: 7px;
   height: 7px;

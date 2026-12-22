@@ -7,12 +7,14 @@
         <div class="hero-copy">
           <!-- Profile Identity + Status Indicator -->
           <div class="hero-identity hero-enter hero-delay-1">
-            <div v-if="general.avatar" class="hero-avatar-frame">
-              <img
-                :src="general.avatar"
-                :alt="general.name"
-                class="hero-avatar-img"
-              />
+            <div class="hero-avatar-frame">
+              <div class="hero-avatar-inner">
+                <img
+                  :src="general.avatar || '/myProfile.jpg'"
+                  :alt="general.name"
+                  class="hero-avatar-img"
+                />
+              </div>
             </div>
             <div class="status-pill">
               <span class="status-beacon" aria-hidden="true"></span>
@@ -163,27 +165,51 @@ const { data: experience } = await useAsyncData('experience', () =>
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 20px;
+  margin-bottom: 28px;
 }
 
 .hero-avatar-frame {
-  width: 48px;
-  height: 48px;
+  position: relative;
+  width: 168px;
+  height: 168px;
+  padding: 3px;
+  border-radius: 50%;
+  background: conic-gradient(from 180deg at 50% 50%, var(--accent-primary), var(--accent-secondary), #818cf8, var(--accent-primary));
+  flex-shrink: 0;
+  box-shadow:
+    0 18px 40px -16px rgba(56, 189, 248, 0.35),
+    0 0 0 6px var(--accent-soft);
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
+}
+
+.hero-avatar-frame:hover {
+  transform: translateY(-3px) scale(1.025);
+  box-shadow:
+    0 24px 48px -16px rgba(56, 189, 248, 0.48),
+    0 0 0 8px var(--accent-soft);
+}
+
+.hero-avatar-inner {
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid var(--border-accent);
   background: var(--bg-surface);
-  flex-shrink: 0;
-  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .hero-avatar-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54% 56%;
-  transform: scale(2.15);
+  object-position: 53% 52%;
+  transform: scale(2.1);
+  display: block;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.hero-avatar-frame:hover .hero-avatar-img {
+  transform: scale(2.22);
 }
 
 .status-pill {
@@ -197,11 +223,20 @@ const { data: experience } = await useAsyncData('experience', () =>
 }
 
 .status-beacon {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent-emerald);
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+}
+
+.status-beacon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  animation: beacon-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 .status-text {
@@ -280,11 +315,11 @@ const { data: experience } = await useAsyncData('experience', () =>
   text-transform: uppercase;
   color: var(--text-muted);
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  animation: float-cue 2.8s ease-in-out infinite;
+  transition: color 0.2s ease;
 }
 
 .scroll-cue:hover {
   color: var(--accent-primary);
-  transform: translate(-50%, 3px);
 }
 </style>

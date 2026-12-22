@@ -27,8 +27,8 @@
     "location": "Phnom Penh, Cambodia"
   },
   "email": "seyhavet911@gmail.com",
-  "github": "https://github.com",
-  "linkedin": "https://linkedin.com",
+  "github": "https://github.com/VSeyha",
+  "linkedin": "www.linkedin.com/in/seyha-vet-70613820a",
   "location": "Phnom Penh, Cambodia",
   "cvUrl": "/cv",
   "skills": [
@@ -36,38 +36,118 @@
       "category": "Backend Development",
       "icon": "mdi-server-outline",
       "items": [
-        { "name": "Java", "icon": "mdi-language-java", "learning": false },
-        { "name": "Spring Boot", "icon": "mdi-leaf", "learning": false },
-        { "name": "Grails", "icon": "mdi-code-braces-box", "learning": false },
-        { "name": "Groovy", "icon": "mdi-code-tags", "learning": false },
-        { "name": "RESTful API Development", "icon": "mdi-api", "learning": false },
-        { "name": "Spring Data JPA", "icon": "mdi-database-cog-outline", "learning": false },
-        { "name": "Hibernate", "icon": "mdi-layers-outline", "learning": false }
+        {
+          "name": "Java",
+          "icon": "mdi-language-java",
+          "learning": false
+        },
+        {
+          "name": "Spring Boot",
+          "icon": "mdi-leaf",
+          "learning": false
+        },
+        {
+          "name": "Grails",
+          "icon": "mdi-code-braces-box",
+          "learning": false
+        },
+        {
+          "name": "Groovy",
+          "icon": "mdi-code-tags",
+          "learning": false
+        },
+        {
+          "name": "RESTful API Development",
+          "icon": "mdi-api",
+          "learning": false
+        },
+        {
+          "name": "Spring Data JPA",
+          "icon": "mdi-database-cog-outline",
+          "learning": false
+        },
+        {
+          "name": "Hibernate",
+          "icon": "mdi-layers-outline",
+          "learning": false
+        }
       ]
     },
     {
       "category": "Frontend Development",
       "icon": "mdi-monitor-dashboard",
       "items": [
-        { "name": "JavaScript", "icon": "mdi-language-javascript", "learning": false },
-        { "name": "Vue.js", "icon": "mdi-vuejs", "learning": false },
-        { "name": "Nuxt.js", "icon": "mdi-nuxt", "learning": false },
-        { "name": "HTML5", "icon": "mdi-language-html5", "learning": false },
-        { "name": "CSS3", "icon": "mdi-language-css3", "learning": false },
-        { "name": "Vuetify", "icon": "mdi-vuetify", "learning": false },
-        { "name": "Responsive Web Design", "icon": "mdi-responsive", "learning": false }
+        {
+          "name": "JavaScript",
+          "icon": "mdi-language-javascript",
+          "learning": false
+        },
+        {
+          "name": "Vue.js",
+          "icon": "mdi-vuejs",
+          "learning": false
+        },
+        {
+          "name": "Nuxt.js",
+          "icon": "mdi-nuxt",
+          "learning": false
+        },
+        {
+          "name": "HTML5",
+          "icon": "mdi-language-html5",
+          "learning": false
+        },
+        {
+          "name": "CSS3",
+          "icon": "mdi-language-css3",
+          "learning": false
+        },
+        {
+          "name": "Vuetify",
+          "icon": "mdi-vuetify",
+          "learning": false
+        },
+        {
+          "name": "Responsive Web Design",
+          "icon": "mdi-responsive",
+          "learning": false
+        }
       ]
     },
     {
       "category": "Database",
       "icon": "mdi-database-outline",
       "items": [
-        { "name": "PostgreSQL", "icon": "mdi-elephant", "learning": false },
-        { "name": "Microsoft SQL Server", "icon": "mdi-database", "learning": false },
-        { "name": "MySQL", "icon": "mdi-database-outline", "learning": false },
-        { "name": "MongoDB", "icon": "mdi-leaf-circle-outline", "learning": false },
-        { "name": "Database Design", "icon": "mdi-table-network", "learning": false },
-        { "name": "SQL Query Optimization", "icon": "mdi-speedometer", "learning": false }
+        {
+          "name": "PostgreSQL",
+          "icon": "mdi-elephant",
+          "learning": false
+        },
+        {
+          "name": "Microsoft SQL Server",
+          "icon": "mdi-database",
+          "learning": false
+        },
+        {
+          "name": "MySQL",
+          "icon": "mdi-database-outline",
+          "learning": false
+        },
+        {
+          "name": "MongoDB",
+          "icon": "mdi-leaf-circle-outline",
+          "learning": false
+        },
+        {
+          "name": "Database Design",
+          "icon": "mdi-table-network",
+          "learning": false
+        },
+        {
+          "name": "SQL Query Optimization",
+          "icon": "mdi-speedometer",
+          "learning": false
+        }
       ]
     },
     {
@@ -75,21 +155,57 @@
       "icon": "mdi-cellphone",
       "note": "Area of continued learning, not yet a claimed professional specialization.",
       "items": [
-        { "name": "Flutter", "icon": "mdi-cellphone-link", "learning": true },
-        { "name": "Dart", "icon": "mdi-code-greater-than", "learning": true }
+        {
+          "name": "Flutter",
+          "icon": "mdi-cellphone-link",
+          "learning": true
+        },
+        {
+          "name": "Dart",
+          "icon": "mdi-code-greater-than",
+          "learning": true
+        }
       ]
     },
     {
       "category": "Tools & Workflow",
       "icon": "mdi-wrench-outline",
       "items": [
-        { "name": "Git", "icon": "mdi-git", "learning": false },
-        { "name": "GitHub", "icon": "mdi-github", "learning": false },
-        { "name": "IntelliJ IDEA", "icon": "mdi-application-brackets-outline", "learning": false },
-        { "name": "WebStorm", "icon": "mdi-web", "learning": false },
-        { "name": "Postman", "icon": "mdi-send-check-outline", "learning": false },
-        { "name": "Docker", "icon": "mdi-docker", "learning": true },
-        { "name": "DevOps", "icon": "mdi-infinity", "learning": true }
+        {
+          "name": "Git",
+          "icon": "mdi-git",
+          "learning": false
+        },
+        {
+          "name": "GitHub",
+          "icon": "mdi-github",
+          "learning": false
+        },
+        {
+          "name": "IntelliJ IDEA",
+          "icon": "mdi-application-brackets-outline",
+          "learning": false
+        },
+        {
+          "name": "WebStorm",
+          "icon": "mdi-web",
+          "learning": false
+        },
+        {
+          "name": "Postman",
+          "icon": "mdi-send-check-outline",
+          "learning": false
+        },
+        {
+          "name": "Docker",
+          "icon": "mdi-docker",
+          "learning": true
+        },
+        {
+          "name": "DevOps",
+          "icon": "mdi-infinity",
+          "learning": true
+        }
       ]
     }
   ]

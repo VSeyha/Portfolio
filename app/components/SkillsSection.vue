@@ -26,7 +26,7 @@
       </div>
 
       <!-- Categorized Skills Bento Grid -->
-      <div class="skills-grid">
+      <TransitionGroup name="skill-grid" tag="div" class="skills-grid">
         <div
           v-for="(cat, index) in filteredCategories"
           :key="cat.category"
@@ -70,7 +70,7 @@
             {{ cat.note }}
           </p>
         </div>
-      </div>
+      </TransitionGroup>
     </div>
   </section>
 </template>
@@ -228,6 +228,23 @@ const filteredCategories = computed(() => {
 
 .badge-icon {
   color: var(--accent-primary);
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.tech-badge:hover .badge-icon {
+  transform: scale(1.18);
+}
+
+.skill-grid-move,
+.skill-grid-enter-active,
+.skill-grid-leave-active {
+  transition: all 0.35s var(--ease-out-expo);
+}
+
+.skill-grid-enter-from,
+.skill-grid-leave-to {
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
 }
 
 .tech-badge--learning {

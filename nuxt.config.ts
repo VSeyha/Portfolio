@@ -2,6 +2,9 @@
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   srcDir: 'app',
+  dir: {
+    public: '../public'
+  },
   devtools: { enabled: true },
   modules: [
     '@nuxt/content',

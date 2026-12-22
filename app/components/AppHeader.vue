@@ -1,5 +1,10 @@
 <template>
   <header class="site-header d-print-none" :class="{ 'site-header--scrolled': isScrolled }">
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" :style="{ transform: `scaleX(${scrollProgress})` }"></div>
+    </div>
+
     <div class="site-container header-inner">
       <!-- Brand -->
       <NuxtLink to="/#hero" class="brand-link">
@@ -117,6 +122,7 @@ const isCvPage = computed(() => route.path === '/cv')
 
 const drawer = ref(false)
 const isScrolled = ref(false)
+const scrollProgress = ref(0)
 
 const navItems = [
   { id: 'hero', label: 'Home', href: '/#hero' },
@@ -142,6 +148,8 @@ const onMobileNavClick = (id) => {
 
 const onScroll = () => {
   isScrolled.value = window.scrollY > 20
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+  scrollProgress.value = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0
 }
 
 onMounted(() => {
@@ -168,6 +176,24 @@ onUnmounted(() => {
   z-index: 1000;
   transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
   border-bottom: 1px solid transparent;
+}
+
+.scroll-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), #818cf8);
+  transition: transform 0.08s linear;
 }
 
 .site-header--scrolled {

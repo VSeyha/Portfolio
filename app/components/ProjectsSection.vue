@@ -278,16 +278,46 @@ defineProps({
   stroke-width: 1.2;
 }
 
+.project-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(56, 189, 248, 0.08) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.85s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.project-showcase:hover .project-visual::after {
+  transform: translateX(100%);
+}
+
 .svg-node-primary {
   fill: var(--accent-soft);
   stroke: var(--accent-primary);
   stroke-width: 1.4;
+  transition: filter 0.35s ease;
+}
+
+.project-showcase:hover .svg-node-primary {
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
 }
 
 .svg-line {
   stroke: var(--border-strong);
   stroke-width: 1.2;
   stroke-dasharray: 4 3;
+  transition: stroke 0.3s ease;
+}
+
+.project-showcase:hover .svg-line {
+  stroke: var(--accent-primary);
+  animation: dash-flow 1.4s linear infinite;
 }
 
 .svg-ring {
@@ -310,6 +340,15 @@ defineProps({
   stroke: var(--accent-primary);
   stroke-width: 1.8;
   stroke-dasharray: 5 4;
+}
+
+.project-showcase:hover .svg-route {
+  animation: dash-flow 1.2s linear infinite;
+}
+
+@keyframes dash-flow {
+  from { stroke-dashoffset: 18; }
+  to { stroke-dashoffset: 0; }
 }
 
 .svg-dot {

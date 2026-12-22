@@ -9,10 +9,10 @@
             Engineering reliable systems from database to interface.
           </h2>
 
-          <figure v-if="general.avatar" class="profile-photo-card surface-panel mb-5">
+          <figure class="profile-photo-card surface-panel mb-5">
             <div class="profile-photo-wrap">
               <img
-                :src="general.avatar"
+                :src="general.avatar || '/myProfile.jpg'"
                 :alt="`${general.name} — ${general.title}`"
                 class="profile-photo-img"
                 loading="lazy"
@@ -122,7 +122,8 @@ defineProps({
 }
 
 .profile-photo-wrap {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
+  min-height: 320px;
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -131,13 +132,14 @@ defineProps({
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: 53% 56%;
+  transform: scale(1.2);
   display: block;
   transition: transform 0.6s var(--ease-out-expo);
 }
 
 .profile-photo-card:hover .profile-photo-img {
-  transform: scale(1.03);
+  transform: scale(1.25);
 }
 
 .profile-photo-caption {

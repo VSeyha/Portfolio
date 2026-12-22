@@ -25,9 +25,11 @@
       </div>
     </div>
 
-    <!-- Tab 1: Java Profile -->
-    <div v-if="activeTab === 'java'" class="dev-panel-body font-mono" role="tabpanel">
-      <pre class="code-block"><code><span class="tok-kw">@Service</span>
+    <!-- Tab Panels with Smooth Transition -->
+    <Transition name="tab-fade" mode="out-in">
+      <!-- Tab 1: Java Profile -->
+      <div v-if="activeTab === 'java'" key="java" class="dev-panel-body font-mono" role="tabpanel">
+        <pre class="code-block"><code><span class="tok-kw">@Service</span>
 <span class="tok-kw">public class</span> <span class="tok-type">SeyhaVet</span> {
 
   <span class="tok-kw">private final</span> <span class="tok-type">String</span> role = <span class="tok-str">"Backend Developer Officer"</span>;
@@ -45,11 +47,11 @@
     <span class="tok-kw">return</span> <span class="tok-str">"Scalable APIs &amp; Enterprise Systems"</span>;
   }
 }</code></pre>
-    </div>
+      </div>
 
-    <!-- Tab 2: Stack Config -->
-    <div v-else-if="activeTab === 'stack'" class="dev-panel-body font-mono" role="tabpanel">
-      <pre class="code-block"><code><span class="tok-comment"># Production &amp; Learning Environment</span>
+      <!-- Tab 2: Stack Config -->
+      <div v-else-if="activeTab === 'stack'" key="stack" class="dev-panel-body font-mono" role="tabpanel">
+        <pre class="code-block"><code><span class="tok-comment"># Production &amp; Learning Environment</span>
 <span class="tok-key">engineer</span>: <span class="tok-str">Seyha Vet</span>
 <span class="tok-key">backend</span>:
   - <span class="tok-str">Java / Spring Boot</span>
@@ -63,38 +65,42 @@
 <span class="tok-key">learning</span>:
   - <span class="tok-accent">Flutter &amp; Dart</span>
   - <span class="tok-accent">Docker &amp; DevOps</span></code></pre>
-    </div>
-
-    <!-- Tab 3: Interactive Terminal -->
-    <div v-else class="dev-panel-body font-mono" role="tabpanel">
-      <div class="terminal-output">
-        <div class="term-line">
-          <span class="tok-accent">$</span>
-          <span class="text-theme-primary">{{ currentCommand.cmd }}</span>
-        </div>
-        <div
-          v-for="(line, idx) in currentCommand.output"
-          :key="idx"
-          class="term-result"
-        >
-          {{ line }}
-        </div>
       </div>
 
-      <div class="terminal-actions">
-        <span class="text-caption text-theme-muted mr-1">Run:</span>
-        <button
-          v-for="item in commands"
-          :key="item.id"
-          type="button"
-          class="cmd-chip font-mono"
-          :class="{ 'cmd-chip--active': activeCmd === item.id }"
-          @click="activeCmd = item.id"
-        >
-          {{ item.label }}
-        </button>
+      <!-- Tab 3: Interactive Terminal -->
+      <div v-else key="terminal" class="dev-panel-body font-mono" role="tabpanel">
+        <Transition name="tab-fade" mode="out-in">
+          <div :key="activeCmd" class="terminal-output">
+            <div class="term-line">
+              <span class="tok-accent">$</span>
+              <span class="text-theme-primary">{{ currentCommand.cmd }}</span>
+              <span class="term-cursor" aria-hidden="true"></span>
+            </div>
+            <div
+              v-for="(line, idx) in currentCommand.output"
+              :key="idx"
+              class="term-result"
+            >
+              {{ line }}
+            </div>
+          </div>
+        </Transition>
+
+        <div class="terminal-actions">
+          <span class="text-caption text-theme-muted mr-1">Run:</span>
+          <button
+            v-for="item in commands"
+            :key="item.id"
+            type="button"
+            class="cmd-chip font-mono"
+            :class="{ 'cmd-chip--active': activeCmd === item.id }"
+            @click="activeCmd = item.id"
+          >
+            {{ item.label }}
+          </button>
+        </div>
       </div>
-    </div>
+    </Transition>
 
     <!-- Status Bar -->
     <div class="dev-panel-footer font-mono">
@@ -333,9 +339,43 @@ const currentCommand = computed(() =>
 }
 
 .live-pulse {
+  position: relative;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--accent-emerald);
+}
+
+.live-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  animation: beacon-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.term-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: var(--accent-primary);
+  border-radius: 1px;
+  animation: cursor-blink 1.05s step-end infinite;
+}
+
+.tab-fade-enter-active,
+.tab-fade-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s var(--ease-out-expo);
+}
+
+.tab-fade-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.tab-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 </style>
