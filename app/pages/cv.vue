@@ -1,107 +1,102 @@
 <template>
-  <div v-if="general" class="cv-container mx-auto px-4 px-md-8 py-10">
-    <!-- Top Actions (Hidden when printing) -->
-    <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-6 d-print-none">
-      <v-btn to="/" variant="text" class="text-capitalize pl-0 text-theme-muted">
-        <v-icon start>mdi-arrow-left</v-icon>
-        Back to Portfolio
-      </v-btn>
-      <v-btn
-        color="primary"
-        rounded="lg"
-        elevation="0"
-        class="text-capitalize font-weight-medium px-5"
-        @click="printCv"
-      >
-        <v-icon start size="18">mdi-printer-outline</v-icon>
-        Print / Save as PDF
-      </v-btn>
-    </div>
+  <div class="cv-page">
+    <div v-if="general" class="site-container cv-container">
+      <!-- Top Controls -->
+      <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-6 d-print-none">
+        <NuxtLink to="/" class="back-link font-mono">
+          <v-icon size="16">mdi-arrow-left</v-icon>
+          <span>Back to Portfolio</span>
+        </NuxtLink>
 
-    <!-- Printable CV Document -->
-    <v-card class="glass-panel cv-sheet rounded-xl pa-6 pa-sm-10" elevation="0">
-      <!-- Header -->
-      <header class="pb-6 mb-6 border-b border-theme-subtle">
-        <h1 class="text-h4 font-weight-bold text-theme-primary mb-1">{{ general.name }}</h1>
-        <div class="text-subtitle-1 text-primary font-weight-semibold mb-3">{{ general.title }}</div>
-        <div class="d-flex flex-wrap ga-4 text-body-2 text-theme-muted">
-          <span>{{ general.location }}</span>
-          <span>•</span>
-          <a :href="`mailto:${general.email}`" class="cv-link">{{ general.email }}</a>
-          <span>•</span>
-          <a :href="general.github" target="_blank" rel="noopener noreferrer" class="cv-link">GitHub</a>
-          <span>•</span>
-          <a :href="general.linkedin" target="_blank" rel="noopener noreferrer" class="cv-link">LinkedIn</a>
-        </div>
-      </header>
+        <button type="button" class="btn-editorial btn-editorial--primary" @click="printCv">
+          <v-icon size="17">mdi-printer-outline</v-icon>
+          <span>Print / Save as PDF</span>
+        </button>
+      </div>
 
-      <!-- Summary -->
-      <section class="mb-7">
-        <h2 class="cv-section-title">Professional Summary</h2>
-        <p
-          v-for="(paragraph, idx) in general.aboutParagraphs"
-          :key="idx"
-          class="text-body-2 text-theme-secondary mb-2 cv-body"
-        >
-          {{ paragraph }}
-        </p>
-      </section>
+      <!-- CV Document -->
+      <div class="surface-panel cv-sheet pa-6 pa-sm-10">
+        <header class="pb-6 mb-6 border-b border-theme-subtle">
+          <h1 class="text-h4 font-weight-bold font-display text-theme-primary mb-1">
+            {{ general.name }}
+          </h1>
+          <div class="text-subtitle-1 text-accent font-weight-semibold mb-3">
+            {{ general.title }}
+          </div>
+          <div class="d-flex flex-wrap ga-3 text-body-2 text-theme-muted font-mono">
+            <span>{{ general.location }}</span>
+            <span>·</span>
+            <a :href="`mailto:${general.email}`" class="cv-link">{{ general.email }}</a>
+            <span>·</span>
+            <a :href="general.github" target="_blank" rel="noopener noreferrer" class="cv-link">GitHub</a>
+            <span>·</span>
+            <a :href="general.linkedin" target="_blank" rel="noopener noreferrer" class="cv-link">LinkedIn</a>
+          </div>
+        </header>
 
-      <!-- Experience -->
-      <section class="mb-7">
-        <h2 class="cv-section-title">Work Experience</h2>
-        <div v-for="exp in experience" :key="exp._path" class="mb-5">
-          <div class="d-flex flex-column flex-sm-row justify-space-between align-start mb-1">
-            <div>
-              <h3 class="text-subtitle-1 font-weight-bold text-theme-primary">{{ exp.role }}</h3>
-              <div class="text-body-2 text-primary font-weight-medium">{{ exp.company }}</div>
+        <section class="mb-7">
+          <h2 class="cv-heading font-mono">Professional Summary</h2>
+          <p
+            v-for="(paragraph, idx) in general.aboutParagraphs"
+            :key="idx"
+            class="text-body-2 text-theme-secondary mb-2 cv-body"
+          >
+            {{ paragraph }}
+          </p>
+        </section>
+
+        <section class="mb-7">
+          <h2 class="cv-heading font-mono">Work Experience</h2>
+          <div v-for="exp in experience" :key="exp._path" class="mb-5">
+            <div class="d-flex flex-column flex-sm-row justify-space-between align-start mb-1">
+              <div>
+                <h3 class="text-subtitle-1 font-weight-bold font-display text-theme-primary">{{ exp.role }}</h3>
+                <div class="text-body-2 text-accent font-weight-medium">{{ exp.company }}</div>
+              </div>
+              <span class="font-mono text-caption text-theme-muted">{{ exp.period }}</span>
             </div>
-            <div class="text-caption font-weight-semibold text-theme-muted">{{ exp.period }}</div>
+            <div class="text-body-2 text-theme-secondary cv-list mt-2">
+              <ContentRenderer :value="exp" />
+            </div>
+            <div v-if="exp.technologies?.length" class="text-caption text-theme-muted mt-2">
+              <strong class="text-theme-primary">Technologies:</strong> {{ exp.technologies.join(', ') }}
+            </div>
           </div>
-          <div class="text-body-2 text-theme-secondary cv-list mt-2">
-            <ContentRenderer :value="exp" />
-          </div>
-          <div v-if="exp.technologies?.length" class="text-caption text-theme-muted mt-2">
-            <strong>Technologies:</strong> {{ exp.technologies.join(', ') }}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Technical Skills -->
-      <section class="mb-7">
-        <h2 class="cv-section-title">Technical Skills</h2>
-        <div v-for="cat in general.skills" :key="cat.category" class="mb-2 text-body-2 text-theme-secondary">
-          <strong class="text-theme-primary">{{ cat.category }}:</strong>
-          {{
-            cat.items
-              .map(item => (item.learning ? `${item.name} (Learning)` : item.name))
-              .join(', ')
-          }}
-        </div>
-      </section>
-
-      <!-- Featured Projects -->
-      <section class="mb-7">
-        <h2 class="cv-section-title">Featured Projects</h2>
-        <div v-for="project in projects" :key="project._path" class="mb-4">
-          <div class="d-flex flex-column flex-sm-row justify-space-between align-start">
-            <h3 class="text-subtitle-2 font-weight-bold text-theme-primary">{{ project.title }}</h3>
-            <span class="text-caption text-theme-muted">{{ project.role }}</span>
+        <section class="mb-7">
+          <h2 class="cv-heading font-mono">Technical Skills</h2>
+          <div v-for="cat in general.skills" :key="cat.category" class="mb-2 text-body-2 text-theme-secondary">
+            <strong class="text-theme-primary">{{ cat.category }}:</strong>
+            {{
+              cat.items
+                .map((item) => (item.learning ? `${item.name} (Learning)` : item.name))
+                .join(', ')
+            }}
           </div>
-          <p class="text-body-2 text-theme-secondary mb-1 cv-body">{{ project.description }}</p>
-          <div class="text-caption text-theme-muted">
-            <strong>Technologies:</strong> {{ project.tags.join(', ') }}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Education -->
-      <section v-if="general.education">
-        <h2 class="cv-section-title">Education</h2>
-        <div class="text-subtitle-2 font-weight-bold text-theme-primary">{{ general.education.degree }}</div>
-        <div class="text-body-2 text-theme-secondary">{{ general.education.institution }}</div>
-      </section>
-    </v-card>
+        <section class="mb-7">
+          <h2 class="cv-heading font-mono">Featured Projects</h2>
+          <div v-for="project in projects" :key="project._path" class="mb-4">
+            <div class="d-flex flex-column flex-sm-row justify-space-between align-start">
+              <h3 class="text-subtitle-2 font-weight-bold font-display text-theme-primary">{{ project.title }}</h3>
+              <span class="font-mono text-caption text-theme-muted">{{ project.role }}</span>
+            </div>
+            <p class="text-body-2 text-theme-secondary mb-1 cv-body">{{ project.description }}</p>
+            <div class="text-caption text-theme-muted">
+              <strong class="text-theme-primary">Technologies:</strong> {{ project.tags.join(', ') }}
+            </div>
+          </div>
+        </section>
+
+        <section v-if="general.education">
+          <h2 class="cv-heading font-mono">Education</h2>
+          <div class="text-subtitle-2 font-weight-bold font-display text-theme-primary">{{ general.education.degree }}</div>
+          <div class="text-body-2 text-theme-secondary">{{ general.education.institution }}</div>
+        </section>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -128,19 +123,36 @@ const printCv = () => {
 </script>
 
 <style scoped>
-.cv-container {
-  max-width: 900px;
-  width: 100%;
+.cv-page {
+  padding-top: 108px;
+  padding-bottom: 96px;
 }
 
-.cv-section-title {
-  font-size: 0.95rem;
-  font-weight: 700;
+.cv-container {
+  max-width: 900px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--accent-primary);
+}
+
+.cv-heading {
+  font-size: 0.78rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-indigo);
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.35rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -154,7 +166,7 @@ const printCv = () => {
 }
 
 .cv-link:hover {
-  text-decoration: underline;
+  color: var(--accent-primary);
 }
 
 :deep(.cv-list ul) {
@@ -168,13 +180,11 @@ const printCv = () => {
 }
 
 @media print {
-  .cv-container {
-    max-width: 100%;
+  .cv-page {
     padding: 0 !important;
   }
   .cv-sheet {
     border: none !important;
-    box-shadow: none !important;
     background: #ffffff !important;
     padding: 0 !important;
   }

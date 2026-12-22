@@ -1,107 +1,105 @@
 <template>
-  <v-app-bar class="glass-header d-print-none" flat height="68">
-    <v-container class="d-flex align-center justify-space-between py-0 px-4 px-md-8 max-width-container">
-      <!-- Brand / Name -->
-      <NuxtLink to="/" class="text-decoration-none d-flex align-center ga-2">
-        <span class="brand-mark d-inline-flex align-center justify-center rounded-lg text-caption font-weight-bold">SV</span>
-        <span class="text-subtitle-1 font-weight-bold text-theme-primary tracking-wide">Seyha Vet</span>
+  <header class="site-header d-print-none" :class="{ 'site-header--scrolled': isScrolled }">
+    <div class="site-container header-inner">
+      <!-- Brand -->
+      <NuxtLink to="/#hero" class="brand-link">
+        <span class="brand-monogram font-mono">SV</span>
+        <span class="brand-name font-display">Seyha Vet</span>
       </NuxtLink>
 
-      <!-- Desktop Nav Menu -->
-      <nav aria-label="Primary navigation" class="d-none d-md-flex align-center ga-6">
-        <a
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="desktop-nav d-none d-md-flex">
+        <NuxtLink
           v-for="item in navItems"
-          :key="item.name"
-          :href="item.href"
-          class="nav-link text-body-2"
+          :key="item.id"
+          :to="item.href"
+          class="nav-pill"
+          :class="{ 'nav-pill--active': isNavItemActive(item.id) }"
+          @click="setActiveSection(item.id)"
         >
-          {{ item.name }}
-        </a>
+          <span>{{ item.label }}</span>
+        </NuxtLink>
       </nav>
 
-      <!-- Right Actions -->
-      <div class="d-flex align-center ga-2">
-        <v-btn
+      <!-- Actions -->
+      <div class="header-actions">
+        <NuxtLink
           to="/cv"
-          variant="tonal"
-          color="primary"
-          size="small"
-          rounded="lg"
-          class="d-none d-sm-inline-flex text-capitalize font-weight-medium px-3"
+          class="cv-pill d-none d-sm-inline-flex"
+          :class="{ 'cv-pill--active': isCvPage }"
         >
-          <v-icon start size="16">mdi-file-document-outline</v-icon>
-          CV
-        </v-btn>
+          <v-icon size="15">mdi-file-document-outline</v-icon>
+          <span>CV</span>
+        </NuxtLink>
 
-        <!-- Theme Switcher -->
-        <v-btn
-          icon
-          variant="text"
-          size="small"
+        <button
+          type="button"
+          class="icon-btn"
+          :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
           @click="$emit('toggle-theme')"
-          :color="isDark ? 'amber-lighten-2' : 'indigo-darken-1'"
-          aria-label="Toggle color theme"
         >
-          <v-icon>{{ isDark ? 'mdi-weather-sunny' : 'mdi-weather-night' }}</v-icon>
-        </v-btn>
+          <v-icon size="18">{{ isDark ? 'mdi-weather-sunny' : 'mdi-weather-night' }}</v-icon>
+        </button>
 
-        <!-- Mobile Menu Toggle -->
-        <v-btn
-          icon
-          variant="text"
-          size="small"
-          class="d-md-none text-theme-primary"
+        <button
+          type="button"
+          class="icon-btn d-md-none"
+          aria-label="Toggle navigation menu"
           @click="drawer = !drawer"
-          aria-label="Open navigation menu"
         >
-          <v-icon>mdi-menu</v-icon>
-        </v-btn>
+          <v-icon size="20">{{ drawer ? 'mdi-close' : 'mdi-menu' }}</v-icon>
+        </button>
       </div>
-    </v-container>
-  </v-app-bar>
+    </div>
+  </header>
 
-  <!-- Mobile Drawer -->
+  <!-- Mobile Navigation Drawer -->
   <v-navigation-drawer
     v-model="drawer"
     temporary
     location="right"
-    class="glass-panel d-print-none"
-    width="260"
+    width="280"
+    class="mobile-drawer d-print-none"
   >
-    <div class="d-flex align-center justify-space-between px-5 py-4 border-b border-theme-subtle">
-      <span class="text-subtitle-1 font-weight-bold text-theme-primary">Navigation</span>
-      <v-btn icon variant="text" size="small" @click="drawer = false" aria-label="Close navigation menu">
-        <v-icon>mdi-close</v-icon>
-      </v-btn>
+    <div class="mobile-drawer-header">
+      <span class="font-mono text-caption text-accent">NAVIGATION</span>
+      <button type="button" class="icon-btn" aria-label="Close navigation" @click="drawer = false">
+        <v-icon size="18">mdi-close</v-icon>
+      </button>
     </div>
 
-    <v-list class="py-3">
-      <v-list-item
-        v-for="item in navItems"
-        :key="item.name"
-        :href="item.href"
-        @click="drawer = false"
-        class="py-2 px-5"
+    <div class="mobile-drawer-links">
+      <NuxtLink
+        v-for="(item, idx) in navItems"
+        :key="item.id"
+        :to="item.href"
+        class="mobile-nav-link"
+        :class="{ 'mobile-nav-link--active': isNavItemActive(item.id) }"
+        @click="onMobileNavClick(item.id)"
       >
-        <v-list-item-title class="font-weight-medium text-body-1 text-theme-primary">
-          {{ item.name }}
-        </v-list-item-title>
-      </v-list-item>
-      <v-divider class="my-2 opacity-10" />
-      <v-list-item to="/cv" @click="drawer = false" class="py-2 px-5">
-        <template #prepend>
-          <v-icon size="small" color="primary" class="mr-3">mdi-file-document-outline</v-icon>
-        </template>
-        <v-list-item-title class="font-weight-medium text-body-1 text-primary">
-          View / Download CV
-        </v-list-item-title>
-      </v-list-item>
-    </v-list>
+        <span class="font-mono text-caption text-theme-muted">0{{ idx + 1 }}</span>
+        <span>{{ item.label }}</span>
+      </NuxtLink>
+
+      <div class="section-divider my-3"></div>
+
+      <NuxtLink
+        to="/cv"
+        class="mobile-nav-link text-accent"
+        :class="{ 'mobile-nav-link--active': isCvPage }"
+        @click="drawer = false"
+      >
+        <v-icon size="16">mdi-file-document-outline</v-icon>
+        <span>View / Download CV</span>
+      </NuxtLink>
+    </div>
   </v-navigation-drawer>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
+import { useActiveSection } from '~/composables/useActiveSection'
 
 defineProps({
   isDark: {
@@ -112,35 +110,229 @@ defineProps({
 
 defineEmits(['toggle-theme'])
 
+const route = useRoute()
+const isHome = computed(() => route.path === '/')
+const isProjectPage = computed(() => route.path.startsWith('/projects'))
+const isCvPage = computed(() => route.path === '/cv')
+
 const drawer = ref(false)
+const isScrolled = ref(false)
 
 const navItems = [
-  { name: 'About', href: '/#about' },
-  { name: 'Experience', href: '/#experience' },
-  { name: 'Skills', href: '/#skills' },
-  { name: 'Projects', href: '/#projects' },
-  { name: 'Education', href: '/#education' },
-  { name: 'Contact', href: '/#contact' }
+  { id: 'hero', label: 'Home', href: '/#hero' },
+  { id: 'about', label: 'About', href: '/#about' },
+  { id: 'experience', label: 'Experience', href: '/#experience' },
+  { id: 'projects', label: 'Projects', href: '/#projects' },
+  { id: 'skills', label: 'Skills', href: '/#skills' },
+  { id: 'contact', label: 'Contact', href: '/#contact' }
 ]
+
+const { activeSection, setActiveSection } = useActiveSection(navItems.map((i) => i.id))
+
+const isNavItemActive = (id) => {
+  if (isProjectPage.value) return id === 'projects'
+  if (isHome.value) return activeSection.value === id
+  return false
+}
+
+const onMobileNavClick = (id) => {
+  setActiveSection(id)
+  drawer.value = false
+}
+
+const onScroll = () => {
+  isScrolled.value = window.scrollY > 20
+}
+
+onMounted(() => {
+  if (typeof window !== 'undefined') {
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+  }
+})
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', onScroll)
+  }
+})
 </script>
 
 <style scoped>
-.max-width-container {
-  max-width: 1160px !important;
-  width: 100%;
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  z-index: 1000;
+  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  border-bottom: 1px solid transparent;
 }
 
-.brand-mark {
-  width: 30px;
-  height: 30px;
-  background: rgba(99, 102, 241, 0.16);
-  color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+.site-header--scrolled {
+  background: var(--bg-header);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom-color: var(--border-subtle);
 }
 
-.v-theme--light .brand-mark {
-  background: rgba(79, 70, 229, 0.1);
-  color: #4f46e5;
-  border: 1px solid rgba(79, 70, 229, 0.25);
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.brand-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.brand-link:hover .brand-monogram {
+  transform: scale(1.06);
+}
+
+.brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.desktop-nav {
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+}
+
+.nav-pill {
+  position: relative;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-pill:hover {
+  color: var(--text-primary);
+}
+
+.nav-pill--active {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--border-accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cv-pill {
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.cv-pill:hover,
+.cv-pill--active {
+  border-color: var(--border-accent);
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--border-accent);
+  color: var(--accent-primary);
+}
+
+.mobile-drawer {
+  background: var(--bg-surface) !important;
+  border-left: 1px solid var(--border-subtle) !important;
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 4px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link--active {
+  background: var(--accent-soft);
+  color: var(--text-primary);
 }
 </style>

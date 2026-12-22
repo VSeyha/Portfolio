@@ -20,26 +20,26 @@ export default defineNuxtConfig({
         themes: {
           light: {
             colors: {
-              background: '#f8fafc',
+              background: '#fafafa',
               surface: '#ffffff',
-              primary: '#4f46e5',
-              secondary: '#0ea5e9',
-              accent: '#8b5cf6',
-              error: '#ef4444',
-              info: '#3b82f6',
-              success: '#10b981',
-              warning: '#f59e0b',
+              primary: '#0284c7',
+              secondary: '#2563eb',
+              accent: '#0ea5e9',
+              error: '#dc2626',
+              info: '#0284c7',
+              success: '#059669',
+              warning: '#d97706',
             }
           },
           dark: {
             colors: {
-              background: '#0b0f19',
-              surface: '#111827',
-              primary: '#6366f1',
-              secondary: '#06b6d4',
-              accent: '#a78bfa',
+              background: '#07080c',
+              surface: '#0d1017',
+              primary: '#38bdf8',
+              secondary: '#3b82f6',
+              accent: '#22d3ee',
               error: '#f87171',
-              info: '#60a5fa',
+              info: '#38bdf8',
               success: '#34d399',
               warning: '#fbbf24',
             }
@@ -72,7 +72,7 @@ export default defineNuxtConfig({
         { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' }
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap' }
       ]
     }
   }

@@ -1,15 +1,17 @@
 <template>
   <v-app :theme="theme">
-    <!-- Header Navigation -->
-    <AppHeader @toggle-theme="toggleTheme" :is-dark="theme === 'dark'" />
+    <!-- Atmospheric Background -->
+    <div class="ambient-canvas d-print-none" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <div class="ambient-orb ambient-orb--primary"></div>
+      <div class="ambient-orb ambient-orb--secondary"></div>
+    </div>
 
-    <!-- Main Container -->
-    <v-main class="position-relative overflow-hidden min-h-screen">
-      <!-- Subtle ambient background accents -->
-      <div class="glow-blob glow-blob-1 d-print-none"></div>
-      <div class="glow-blob glow-blob-2 d-print-none"></div>
+    <!-- Sticky Navigation -->
+    <AppHeader :is-dark="theme === 'dark'" @toggle-theme="toggleTheme" />
 
-      <!-- Page Content -->
+    <!-- Main Content -->
+    <v-main class="position-relative" style="z-index: 1;">
       <NuxtPage />
     </v-main>
 
@@ -40,9 +42,9 @@ onMounted(() => {
       theme.value = savedTheme
       vuetifyTheme.global.name.value = savedTheme
     } else {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-      theme.value = prefersDark ? 'dark' : 'light'
-      vuetifyTheme.global.name.value = theme.value
+      // Dark theme is the primary experience
+      theme.value = 'dark'
+      vuetifyTheme.global.name.value = 'dark'
     }
   }
 })

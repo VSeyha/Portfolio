@@ -1,63 +1,52 @@
 <template>
-  <div v-if="project" class="max-width-container mx-auto px-4 px-md-8 py-10 py-md-14">
-    <!-- Back Navigation -->
-    <v-btn to="/#projects" variant="text" class="text-capitalize pl-0 mb-6 text-theme-muted">
-      <v-icon start>mdi-arrow-left</v-icon>
-      Back to Projects
-    </v-btn>
+  <div class="detail-page">
+    <div v-if="project" class="site-container detail-container">
+      <!-- Back Link -->
+      <NuxtLink to="/#projects" class="back-link font-mono mb-8">
+        <v-icon size="16">mdi-arrow-left</v-icon>
+        <span>Back to Projects</span>
+      </NuxtLink>
 
-    <!-- Project Header Card -->
-    <v-card class="glass-panel rounded-xl pa-6 pa-sm-8 mb-10" elevation="0">
-      <div class="d-flex flex-wrap align-center ga-3 mb-4">
-        <v-avatar color="primary" variant="tonal" size="48" rounded="lg">
-          <v-icon :icon="project.icon || 'mdi-folder-outline'" color="primary" size="24" />
-        </v-avatar>
-        <div>
-          <div class="text-caption font-weight-semibold text-theme-muted text-uppercase tracking-wide">
-            {{ project.category || 'Project' }}
-          </div>
-          <v-chip size="small" color="primary" variant="tonal" class="mt-1 font-weight-medium">
-            {{ project.role }}
-          </v-chip>
+      <!-- Header Surface -->
+      <header class="surface-panel pa-6 pa-sm-10 mb-8">
+        <div class="d-flex flex-wrap align-center ga-3 mb-4">
+          <span class="detail-icon">
+            <v-icon :icon="project.icon || 'mdi-cube-outline'" size="22" />
+          </span>
+          <span class="font-mono text-caption text-accent text-uppercase">
+            {{ project.category || 'Engineering Case Study' }}
+          </span>
+          <span class="text-theme-muted">·</span>
+          <span class="font-mono text-caption text-theme-muted">{{ project.role }}</span>
         </div>
-      </div>
 
-      <h1 class="text-h4 text-sm-h3 font-weight-bold text-theme-primary mb-4">
-        {{ project.title }}
-      </h1>
+        <h1 class="detail-title font-display text-theme-primary mb-4">
+          {{ project.title }}
+        </h1>
 
-      <p class="text-body-1 text-theme-secondary mb-6 project-lead">
-        {{ project.description }}
-      </p>
+        <p class="detail-lead text-theme-secondary mb-6">
+          {{ project.description }}
+        </p>
 
-      <div class="d-flex flex-wrap ga-2">
-        <v-chip
-          v-for="tag in project.tags"
-          :key="tag"
-          size="small"
-          variant="outlined"
-          color="secondary"
-          class="font-weight-medium"
-        >
-          {{ tag }}
-        </v-chip>
-      </div>
-    </v-card>
+        <div class="d-flex flex-wrap ga-2">
+          <span v-for="tag in project.tags" :key="tag" class="detail-tag font-mono">
+            {{ tag }}
+          </span>
+        </div>
+      </header>
 
-    <!-- Project Markdown Writeup -->
-    <v-card class="glass-panel rounded-xl pa-6 pa-sm-8" elevation="0">
-      <article class="markdown-body">
+      <!-- Markdown Writeup -->
+      <article class="surface-panel pa-6 pa-sm-10 markdown-body">
         <ContentRenderer :value="project" />
       </article>
-    </v-card>
-  </div>
+    </div>
 
-  <!-- Loading / Not Found Fallback -->
-  <div v-else class="min-vh-75 d-flex flex-column align-center justify-center ga-4 px-4">
-    <p class="text-body-1 text-theme-muted">Project not found.</p>
-    <v-btn to="/#projects" color="primary" rounded="lg" variant="tonal" class="text-capitalize">
-      Return to Projects
-    </v-btn>
+    <div v-else class="site-container py-16 text-center">
+      <p class="text-body-1 text-theme-muted mb-6">Project not found.</p>
+      <NuxtLink to="/#projects" class="btn-editorial btn-editorial--outline">
+        Return to Projects
+      </NuxtLink>
+    </div>
   </div>
 </template>
 
@@ -65,8 +54,9 @@
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
+const normalizedPath = route.path.replace(/\/+$/, '')
 const { data: project } = await useAsyncData(`project-${route.params.slug}`, () =>
-  queryContent('projects').where({ _path: route.path }).findOne()
+  queryContent('projects').where({ _path: normalizedPath }).findOne()
 )
 
 useHead(() => ({
@@ -81,58 +71,96 @@ useHead(() => ({
 </script>
 
 <style scoped>
-.max-width-container {
-  max-width: 920px !important;
-  width: 100%;
+.detail-page {
+  padding-top: 108px;
+  padding-bottom: 96px;
 }
 
-.min-vh-75 {
-  min-height: 70vh;
+.detail-container {
+  max-width: 920px;
 }
 
-.project-lead {
-  line-height: 1.7;
-  max-width: 720px;
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--accent-primary);
+}
+
+.detail-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+}
+
+.detail-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.detail-lead {
+  font-size: 1.05rem;
+  line-height: 1.72;
+  max-width: 680px;
+}
+
+.detail-tag {
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.v-theme--light .detail-tag {
+  background: rgba(15, 23, 42, 0.03);
 }
 
 .markdown-body :deep(h2) {
-  font-size: 1.375rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
   font-weight: 700;
+  color: var(--text-primary);
   margin-top: 2rem;
   margin-bottom: 1rem;
-  color: var(--text-primary);
-  border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .markdown-body :deep(h2:first-child) {
   margin-top: 0;
 }
 
-.markdown-body :deep(h3) {
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
-  color: var(--text-primary);
-}
-
 .markdown-body :deep(p) {
-  font-size: 0.975rem;
-  line-height: 1.75;
+  font-size: 0.98rem;
+  line-height: 1.78;
   color: var(--text-secondary);
   margin-bottom: 1.25rem;
 }
 
-.markdown-body :deep(ul),
-.markdown-body :deep(ol) {
-  padding-left: 1.5rem;
+.markdown-body :deep(ul) {
+  padding-left: 1.25rem;
   margin-bottom: 1.25rem;
 }
 
 .markdown-body :deep(li) {
-  margin-bottom: 0.6rem;
-  line-height: 1.65;
+  margin-bottom: 0.65rem;
+  line-height: 1.68;
   color: var(--text-secondary);
 }
 
