@@ -1,0 +1,353 @@
+/* Custom Fonts & Global Styling */
+:root {
+  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Premium Typography styling */
+.text-gradient-primary {
+  background: linear-gradient(135deg, #818cf8 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.v-theme--light .text-gradient-primary {
+  background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Glassmorphism Panels */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.45) !important;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+
+.glass-panel:hover {
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+.v-theme--light .glass-panel {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+.v-theme--light .glass-panel:hover {
+  border-color: rgba(79, 70, 229, 0.2) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Premium Navigation Glassmorphism */
+.glass-header {
+  background: rgba(11, 15, 25, 0.6) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.v-theme--light .glass-header {
+  background: rgba(248, 250, 252, 0.7) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Dynamic glow blobs */
+.glow-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+  transition: all 0.5s ease;
+}
+
+.v-theme--light .glow-blob {
+  opacity: 0.08;
+  filter: blur(140px);
+}
+
+.glow-blob-1 {
+  width: 400px;
+  height: 400px;
+  background: #6366f1;
+  top: -100px;
+  right: -100px;
+}
+
+.glow-blob-2 {
+  width: 500px;
+  height: 500px;
+  background: #06b6d4;
+  bottom: 20%;
+  left: -200px;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+
+.v-theme--light ::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 5px;
+  border: 2px solid #0b0f19;
+}
+
+.v-theme--light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 2px solid #f8fafc;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+.v-theme--light ::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5;
+}
+
+/* Section styling */
+.portfolio-section {
+  position: relative;
+  padding: 80px 0;
+  z-index: 1;
+}
+
+/* Navigation items hover effect */
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #6366f1;
+  transition: width 0.3s ease;
+}
+
+.v-theme--light .nav-link::after {
+  background-color: #4f46e5;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Timeline Custom Glassmorphism Override & Premium Enhancements */
+.timeline-card {
+  border-left: 3px solid #6366f1 !important;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.timeline-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  border-color: rgba(99, 102, 241, 0.8) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 15px rgba(99, 102, 241, 0.2) !important;
+}
+
+.timeline-card:hover::before {
+  opacity: 1;
+}
+
+.v-theme--light .timeline-card {
+  border-left: 3px solid #4f46e5 !important;
+}
+
+.v-theme--light .timeline-card:hover {
+  border-color: rgba(79, 70, 229, 0.8) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 15px rgba(79, 70, 229, 0.1) !important;
+}
+
+/* Custom glowing timeline dot */
+.timeline-dot-custom {
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.timeline-dot-custom:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.7);
+}
+
+/* Custom Progress Linear Gradient and Tip Glow */
+.custom-progress :deep(.v-progress-linear__determinate) {
+  background: linear-gradient(90deg, #6366f1 0%, #06b6d4 100%) !important;
+  border-radius: 4px;
+  position: relative;
+}
+
+.v-theme--light .custom-progress :deep(.v-progress-linear__determinate) {
+  background: linear-gradient(90deg, #4f46e5 0%, #0ea5e9 100%) !important;
+}
+
+/* Skill list item animation and rotate on hover */
+.skill-item-row {
+  transition: transform 0.3s ease;
+}
+.skill-item-row:hover {
+  transform: translateX(4px);
+}
+.skill-icon-animate {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.skill-item-row:hover .skill-icon-animate {
+  transform: rotate(360deg) scale(1.2);
+  color: #6366f1 !important;
+}
+.v-theme--light .skill-item-row:hover .skill-icon-animate {
+  color: #4f46e5 !important;
+}
+
+/* Skills Category Card border glow effect */
+.skills-card {
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease !important;
+}
+.skills-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(6, 182, 212, 0.4) !important;
+  box-shadow: 0 20px 40px rgba(6, 182, 212, 0.08) !important;
+}
+
+/* Contact Section & Form Custom Styles */
+.glass-input :deep(.v-field) {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease !important;
+}
+
+.glass-input :deep(.v-field--focused) {
+  border-color: rgba(99, 102, 241, 0.6) !important;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.15) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.v-theme--light .glass-input :deep(.v-field) {
+  background: rgba(0, 0, 0, 0.01) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.v-theme--light .glass-input :deep(.v-field--focused) {
+  border-color: rgba(79, 70, 229, 0.6) !important;
+  box-shadow: 0 0 10px rgba(79, 70, 229, 0.1) !important;
+  background: rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Form completeness bar animation */
+.completeness-container {
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+.v-theme--light .completeness-container {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.form-completeness-bar {
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 6px;
+  background: linear-gradient(90deg, #6366f1 0%, #06b6d4 100%);
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+}
+
+.v-theme--light .form-completeness-bar {
+  background: linear-gradient(90deg, #4f46e5 0%, #0ea5e9 100%);
+  box-shadow: 0 0 8px rgba(14, 165, 233, 0.3);
+}
+
+/* Interactive Send Button */
+.btn-submit-premium {
+  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  overflow: hidden;
+}
+
+.btn-submit-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4) !important;
+}
+
+.btn-submit-premium:active {
+  transform: translateY(1px);
+}
+
+.btn-submit-premium .send-icon {
+  transition: transform 0.4s ease;
+}
+
+.btn-submit-premium:hover .send-icon {
+  transform: translate(6px, -4px) scale(1.1);
+}
+
+/* Contact Info Item card visual lift */
+.contact-info-card {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.contact-info-card:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(99, 102, 241, 0.2) !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.v-theme--light .contact-info-card:hover {
+  border-color: rgba(79, 70, 229, 0.15) !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* Page transitions */
+.page-enter-active,
+.page-leave-active {
+  transition: all 0.4s;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+  filter: blur(1rem);
+}
