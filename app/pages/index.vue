@@ -5,12 +5,21 @@
       <div class="site-container hero-grid">
         <!-- Left Column: Bold Editorial Intro -->
         <div class="hero-copy">
-          <!-- Status Indicator -->
-          <div class="status-pill hero-enter hero-delay-1">
-            <span class="status-beacon" aria-hidden="true"></span>
-            <span class="font-mono status-text">
-              Backend Developer Officer · {{ general.company }}
-            </span>
+          <!-- Profile Identity + Status Indicator -->
+          <div class="hero-identity hero-enter hero-delay-1">
+            <div v-if="general.avatar" class="hero-avatar-frame">
+              <img
+                :src="general.avatar"
+                :alt="general.name"
+                class="hero-avatar-img"
+              />
+            </div>
+            <div class="status-pill">
+              <span class="status-beacon" aria-hidden="true"></span>
+              <span class="font-mono status-text">
+                Backend Developer Officer · {{ general.company }}
+              </span>
+            </div>
           </div>
 
           <h1 class="hero-title font-display hero-enter hero-delay-2">
@@ -150,6 +159,33 @@ const { data: experience } = await useAsyncData('experience', () =>
   }
 }
 
+.hero-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hero-avatar-frame {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-accent);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.hero-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 54% 56%;
+  transform: scale(2.15);
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -158,7 +194,6 @@ const { data: experience } = await useAsyncData('experience', () =>
   border-radius: 999px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  margin-bottom: 24px;
 }
 
 .status-beacon {

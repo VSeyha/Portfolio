@@ -9,6 +9,21 @@
             Engineering reliable systems from database to interface.
           </h2>
 
+          <figure v-if="general.avatar" class="profile-photo-card surface-panel mb-5">
+            <div class="profile-photo-wrap">
+              <img
+                :src="general.avatar"
+                :alt="`${general.name} — ${general.title}`"
+                class="profile-photo-img"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="profile-photo-caption font-mono">
+              <span>{{ general.name }}</span>
+              <span class="text-theme-muted">{{ general.location }}</span>
+            </figcaption>
+          </figure>
+
           <div class="goal-block surface-panel pa-5 mb-5">
             <div class="font-mono text-caption text-accent mb-2">CAREER TRAJECTORY</div>
             <p class="text-body-2 text-theme-secondary mb-0 leading-relaxed">
@@ -99,6 +114,39 @@ defineProps({
 
 .goal-block {
   border-left: 2px solid var(--accent-primary);
+}
+
+.profile-photo-card {
+  margin: 0;
+  overflow: hidden;
+}
+
+.profile-photo-wrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.profile-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.profile-photo-card:hover .profile-photo-img {
+  transform: scale(1.03);
+}
+
+.profile-photo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
 }
 
 .leading-relaxed {

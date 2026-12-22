@@ -1,6 +1,7 @@
 {
   "name": "Seyha Vet",
   "title": "Backend Developer | Full Stack Developer",
+  "avatar": "/myProfile.jpg",
   "company": "Vattanac Brewery",
   "headline": "Building reliable enterprise web applications, RESTful APIs, and business management systems.",
   "heroSummary": "Software developer specializing in backend engineering with Java, Spring Boot, and Grails, alongside full-stack web development using Vue.js, Nuxt.js, and relational databases.",
