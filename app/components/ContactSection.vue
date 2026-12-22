@@ -140,6 +140,15 @@
                   :rules="[v => !!v || 'Message is required']"
                 />
               </v-col>
+              <!-- Honeypot field for spam bots -->
+              <input
+                v-model="form.honey"
+                type="text"
+                name="_honey"
+                tabindex="-1"
+                autocomplete="off"
+                style="display: none;"
+              />
               <v-col cols="12" class="pt-2">
                 <button
                   type="submit"
@@ -156,8 +165,12 @@
       </div>
     </div>
 
-    <v-snackbar v-model="showSuccess" color="success" timeout="4000" rounded="lg">
+    <v-snackbar v-model="showSuccess" color="success" timeout="5000" rounded="lg">
       Message sent! Thank you for reaching out — I'll respond shortly.
+    </v-snackbar>
+
+    <v-snackbar v-model="showError" color="error" timeout="6000" rounded="lg">
+      {{ errorMessage }}
     </v-snackbar>
   </section>
 </template>
@@ -176,13 +189,16 @@ const formRef = ref(null)
 const isFormValid = ref(false)
 const submitting = ref(false)
 const showSuccess = ref(false)
+const showError = ref(false)
+const errorMessage = ref('')
 const copiedEmail = ref(false)
 
 const form = reactive({
   name: '',
   email: '',
   subject: '',
-  message: ''
+  message: '',
+  honey: ''
 })
 
 const copyEmail = async () => {
@@ -200,17 +216,52 @@ const copyEmail = async () => {
 }
 
 const submitForm = async () => {
-  if (!isFormValid.value) return
-  submitting.value = true
-  await new Promise((resolve) => setTimeout(resolve, 750))
-  submitting.value = false
-  showSuccess.value = true
+  if (!isFormValid.value || submitting.value) return
+  if (form.honey) return // Silently ignore bot submissions
 
-  form.name = ''
-  form.email = ''
-  form.subject = ''
-  form.message = ''
-  formRef.value?.resetValidation()
+  const recipient = props.general?.email
+  if (!recipient) return
+
+  submitting.value = true
+  showError.value = false
+
+  try {
+    const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        subject: form.subject.trim(),
+        message: form.message.trim(),
+        _subject: `[Portfolio] ${form.subject.trim()}`,
+        _replyto: form.email.trim(),
+        _template: 'table',
+        _captcha: 'false'
+      })
+    })
+
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok || data.success === 'false') {
+      throw new Error(data.message || 'Unable to send message right now.')
+    }
+
+    showSuccess.value = true
+    form.name = ''
+    form.email = ''
+    form.subject = ''
+    form.message = ''
+    formRef.value?.resetValidation()
+  } catch (err) {
+    errorMessage.value =
+      err?.message || `Could not send message. Please email ${recipient} directly.`
+    showError.value = true
+  } finally {
+    submitting.value = false
+  }
 }
 </script>
 
